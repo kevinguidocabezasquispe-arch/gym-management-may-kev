@@ -1,10 +1,6 @@
 
 "use client";
 
-import Icon from "../atoms/Icon";
-import Button from "../atoms/Button";
-import SearchBar from "../molecules/SearchBar";
-
 type MembersHeaderProps = {
   search: string;
   onSearchChange: (value: string) => void;
@@ -14,48 +10,103 @@ export default function MembersHeader({
   search,
   onSearchChange,
 }: MembersHeaderProps) {
+
   return (
-    <header className="shrink-0 bg-[#9bd900] px-3 pb-3 pt-2">
+    <header
+      className="
+        shrink-0
+        bg-[#a4d900]
+        text-black
+        pt-[max(10px,env(safe-area-inset-top))]
+      "
+    >
 
-      {/* Encabezado principal */}
+      {/* BARRA SUPERIOR */}
 
-      <div className="relative mb-2 flex h-9 items-center justify-center">
+      <div className="
+        flex h-12 items-center
+        justify-between px-4
+      ">
 
-        <Button
-          disabled
-          aria-label="Menu"
-          className="absolute left-0 text-white"
+        <button
+          type="button"
+          aria-label="Menú"
+          className="text-2xl text-white"
         >
-          <Icon name="menu" size={20} />
-        </Button>
+          ☰
+        </button>
 
-        <div className="flex items-center gap-2 text-black">
-
-          <Icon name="gym" size={28} />
-
-          <h1 className="text-xs font-extrabold">
+        <div className="flex flex-col items-center">
+          <h1 className="
+            text-[17px]
+            font-black
+            tracking-wide
+          ">
             GYM MANAGEMENT
           </h1>
 
+          <span className="
+            text-[8px]
+            font-bold
+            tracking-[3px]
+          ">
+            FITNESS CENTER
+          </span>
         </div>
+
+        <span className="text-xl text-white">
+          ●
+        </span>
 
       </div>
 
-      {/* Buscador y botón SMS */}
+      {/* BUSCADOR Y SMS */}
 
-      <div className="flex gap-2">
+      <div className="
+        grid grid-cols-[1fr_65px]
+        gap-2 px-3 pb-3
+      ">
 
-        <SearchBar
-          value={search}
-          onChange={onSearchChange}
-        />
+        <label className="
+          flex h-11 items-center
+          gap-2 rounded-xl
+          bg-black px-3 text-white
+        ">
 
-        <Button
-          disabled
-          className="rounded-lg bg-black px-4 text-xs font-bold text-white"
+          <span className="text-xl">
+            ⌕
+          </span>
+
+          <input
+            type="search"
+            value={search}
+            onChange={(event) =>
+              onSearchChange(event.target.value)
+            }
+            placeholder="Name / Mobile"
+            aria-label="Buscar miembros por nombre o celular"
+            className="
+              w-full min-w-0
+              bg-transparent
+              text-sm text-white
+              outline-none
+              placeholder:text-gray-400
+            "
+          />
+
+        </label>
+
+        <a
+          href="sms:"
+          className="
+            flex h-11
+            items-center justify-center
+            rounded-xl bg-black
+            text-sm font-bold text-white
+          "
         >
           SMS
-        </Button>
+        </a>
 
       </div>
 

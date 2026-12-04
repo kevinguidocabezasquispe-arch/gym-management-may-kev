@@ -5,8 +5,6 @@ import Icon from "../atoms/Icon";
 import Avatar from "../atoms/Avatar";
 import Button from "../atoms/Button";
 
-// Estructura de los datos del miembro
-
 export type Member = {
   id: string;
   name: string;
@@ -28,7 +26,7 @@ type MemberCardProps = {
 const actions = [
   { icon: "phone", label: "Call" },
   { icon: "whatsapp", label: "WhatsApp" },
-  { icon: "renew", label: "Renew Plan" },
+  { icon: "renew", label: "Renew" },
   { icon: "message", label: "Message" },
   { icon: "block", label: "Block" },
 ];
@@ -39,89 +37,138 @@ export default function MemberCard({
   deleting,
 }: MemberCardProps) {
   return (
-    <article className="relative min-w-0 rounded-lg border border-[#9bd900] bg-black p-2">
+    <article className="
+      relative min-w-0 overflow-hidden
+      rounded-2xl border border-[#8fbd19]
+      bg-gradient-to-b from-[#11150b] to-black
+      p-2.5
+      shadow-[0_3px_12px_rgba(155,217,0,0.10)]
+      transition-all duration-200
+      hover:border-[#c0ed36]
+    ">
 
-      {/* Botón para eliminar */}
-
+      {/* Botón eliminar */}
       <Button
         title="Delete member"
         aria-label={`Delete ${member.name}`}
         disabled={deleting}
         onClick={() => onDelete(member)}
-        className="absolute right-1 top-1 rounded p-1 text-white hover:text-red-500 disabled:opacity-40"
+        className="
+          absolute right-2 top-2 z-10
+          flex h-8 w-8 items-center justify-center
+          rounded-lg bg-[#191919]
+          text-white transition-colors
+          hover:bg-red-950 hover:text-red-400
+          disabled:opacity-40
+        "
       >
-        <Icon name="trash" size={20} />
+        <Icon name="trash" size={17} />
       </Button>
 
-      {/* Fotografía del miembro */}
-
-      <div className="flex justify-center">
-        <Avatar
-          photo={member.photo}
-          name={member.name}
-        />
+      {/* Fotografía */}
+      <div className="flex justify-center pt-2">
+        <div className="
+          rounded-full border-2 border-[#a4d900]
+          p-[2px] shadow-[0_0_12px_rgba(164,217,0,0.18)]
+        ">
+          <Avatar
+            photo={member.photo}
+            name={member.name}
+          />
+        </div>
       </div>
 
-      {/* Información personal */}
+      {/* Nombre */}
+      <h3 className="
+        mt-2 min-h-[30px]
+        break-words text-center
+        text-[11px] font-bold leading-tight
+        text-[#b8e63b]
+      ">
+        {member.name || "Unnamed"}
+      </h3>
 
-      <div className="mt-2 space-y-1 text-[11px] leading-tight">
+      {/* Información del miembro */}
+      <div className="mt-2 space-y-1.5">
 
-        <p className="break-words text-center">
-          <span className="text-[#9bd900]">
-            Name:
-          </span>{" "}
-          {member.name || "Unnamed"}
-        </p>
+        <div className="flex items-center gap-1.5">
+          <Icon name="id" size={13} />
 
-        <div className="flex items-center gap-1">
-
-          <Icon name="id" size={15} />
-
-          <span className="text-[#9bd900]">
+          <span className="text-[9px] text-[#a4d900]">
             M ID:
           </span>
 
-          <span>{member.memberNo}</span>
-
+          <span className="text-[10px] font-semibold text-white">
+            {member.memberNo || member.id}
+          </span>
         </div>
 
-        <p className="break-words">
-          <span className="text-[#9bd900]">
-            Plan Expiry:
-          </span>{" "}
-          {member.planExpiry || "-"}
-        </p>
+        <div className="flex flex-wrap items-center gap-1">
+          <span className="text-[9px] text-[#a4d900]">
+            Plan:
+          </span>
 
-        <p>
-          <span className="text-[#9bd900]">
+          <span className="break-words text-[10px] text-white">
+            {member.plan || "General"}
+          </span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1">
+          <span className="text-[9px] text-[#a4d900]">
+            Expiry:
+          </span>
+
+          <span className="text-[10px] text-white">
+            {member.planExpiry || "-"}
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between gap-1">
+          <span className="text-[9px] text-[#a4d900]">
             Due Amount:
-          </span>{" "}
-          {member.dueAmount ?? "-"}
-        </p>
+          </span>
+
+          <span className="text-[10px] font-bold text-white">
+            {member.dueAmount ?? 0}
+          </span>
+        </div>
 
       </div>
 
-      {/* Acciones inferiores */}
-
-      <div className="mt-3 flex items-start justify-between gap-0.5">
+      {/* Acciones */}
+      <div className="
+        mt-3 grid grid-cols-5 gap-0.5
+        border-t border-[#333]
+        pt-2
+      ">
 
         {actions.map((action) => (
-
           <Button
             key={action.label}
             disabled
+            title={action.label}
             aria-label={action.label}
-            className="flex min-w-0 flex-col items-center gap-1 text-white"
+            className="
+              flex min-w-0 min-h-[35px]
+              flex-col items-center justify-center
+              gap-1 rounded-lg
+              text-white
+              disabled:opacity-90
+            "
           >
+            <Icon
+              name={action.icon}
+              size={15}
+            />
 
-            <Icon name={action.icon} size={17} />
-
-            <span className="whitespace-nowrap text-[6px] text-[#9bd900]">
+            <span className="
+              whitespace-nowrap
+              text-[7px] leading-none
+              text-[#b8e63b]
+            ">
               {action.label}
             </span>
-
           </Button>
-
         ))}
 
       </div>

@@ -1,49 +1,48 @@
+"use client";
 
+import Link from "next/link";
 import Icon from "../atoms/Icon";
-import Button from "../atoms/Button";
-
-const navigation = [
-  { name: "Members", icon: "members" },
-  { name: "Dashboard", icon: "dashboard" },
-  { name: "Collection", icon: "collection" },
-  { name: "Gym", icon: "gym" },
-  { name: "Today Report", icon: "report" },
-];
 
 export default function BottomNavigation() {
   return (
-    <footer className="z-30 shrink-0 border-t border-[#333] bg-[#292929] pb-[env(safe-area-inset-bottom)]">
-
-      <nav
-        aria-label="Bottom navigation"
-        className="grid h-[62px] grid-cols-5"
+    <nav
+      aria-label="Bottom navigation"
+      className="
+        h-[64px]
+        border-t border-white/10
+        bg-[#2d2d2d]
+        px-2
+        grid grid-cols-5
+        items-center
+      "
+    >
+      <Link
+        href="/members"
+        className="flex flex-col items-center justify-center gap-1 text-[#a4d900]"
       >
+        <Icon name="members" size={19} />
+        <span className="text-[9px] leading-none">Members</span>
+      </Link>
 
-        {navigation.map((item, index) => (
+      <button className="flex flex-col items-center justify-center gap-1 text-white">
+        <Icon name="dashboard" size={19} />
+        <span className="text-[9px] leading-none">Dashboard</span>
+      </button>
 
-          <Button
-            key={item.name}
-            disabled={index !== 0}
-            aria-current={index === 0 ? "page" : undefined}
-            className={`flex flex-col items-center justify-center gap-1 ${
-              index === 0
-                ? "text-[#9bd900]"
-                : "text-white"
-            }`}
-          >
+      <button className="flex flex-col items-center justify-center gap-1 text-white">
+        <Icon name="collection" size={19} />
+        <span className="text-[9px] leading-none">Collection</span>
+      </button>
 
-            <Icon name={item.icon} size={23} />
+      <button className="flex flex-col items-center justify-center gap-1 text-white">
+        <Icon name="gym" size={19} />
+        <span className="text-[9px] leading-none">Gym</span>
+      </button>
 
-            <span className="text-[9px]">
-              {item.name}
-            </span>
-
-          </Button>
-
-        ))}
-
-      </nav>
-
-    </footer>
+      <button className="flex flex-col items-center justify-center gap-1 text-white">
+        <Icon name="report" size={19} />
+        <span className="text-[9px] leading-none">Today Report</span>
+      </button>
+    </nav>
   );
 }
